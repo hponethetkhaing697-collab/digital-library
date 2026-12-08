@@ -1,0 +1,1 @@
+/.phpunit.cache\n/.phpunit.result.cache\n/.env\n/.env.backup\n/.idea\n/.vscode\n/.fleet\n/auth.json\n/node_modules\n/public/build\n/public/hot\n/public/storage\n/storage/*.key\n/vendor\n

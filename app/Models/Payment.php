@@ -1,0 +1,4 @@
+<?php
+namespace App\Models;
+use Illuminate\Database\Eloquent\Model;
+class Payment extends Model { protected $primaryKey='payment_id'; protected $fillable=['borrowing_id','amount','payment_method','transaction_reference','account_holder_name','receipt_path','submitted_at','verified_by','verified_at','status','rejection_reason']; protected $casts=['amount'=>'decimal:2','submitted_at'=>'datetime','verified_at'=>'datetime']; public function getRouteKeyName(){return 'payment_id';} public function borrowing(){return $this->belongsTo(Borrowing::class,'borrowing_id','borrowing_id')->with(['book','user']);} public function verifier(){return $this->belongsTo(User::class,'verified_by');} }

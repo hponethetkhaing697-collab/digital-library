@@ -1,0 +1,3 @@
+<?php
+use Illuminate\Database\Migrations\Migration; use Illuminate\Database\Schema\Blueprint; use Illuminate\Support\Facades\Schema;
+return new class extends Migration { public function up(): void { Schema::create('bookmarks', function (Blueprint $t) { $t->increments('bookmark_id'); $t->unsignedBigInteger('user_id')->constrained()->cascadeOnDelete(); $t->unsignedInteger('book_id')->constrained('books','book_id')->cascadeOnDelete(); $t->integer('page_number')->default(0); $t->integer('chapter_index')->default(0); $t->decimal('progress_percentage', 5, 2)->default(0); $t->string('content_type', 20)->nullable(); $t->timestamps(); $t->unique(['user_id', 'book_id']); }); } public function down(): void { Schema::dropIfExists('bookmarks'); } };

@@ -1,0 +1,4 @@
+<?php
+namespace App\Models;
+use Illuminate\Database\Eloquent\Model;
+class Book extends Model { protected $primaryKey='book_id'; protected $fillable=['category_id','title','isbn','publisher','published_year','borrowing_fee','total_copies','available_copies','status','cover_image','content_file','content_type','content_size','description']; protected $casts=['borrowing_fee'=>'decimal:2','published_year'=>'integer']; public function category(){return $this->belongsTo(Category::class,'category_id','category_id');} public function authors(){return $this->belongsToMany(Author::class,'book_authors','book_id','author_id');} public function borrowings(){return $this->hasMany(Borrowing::class,'book_id','book_id');} public function reviews(){return $this->hasMany(Review::class,'book_id','book_id');} }

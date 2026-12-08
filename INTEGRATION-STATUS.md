@@ -1,0 +1,11 @@
+# Integration notes
+- Vue source is in `resources/js`.
+- Vue styles are in `resources/css/app.css`.
+- Laravel Blade mount is `resources/views/app.blade.php`.
+- Vite entry points are `resources/js/main.js` and `resources/css/app.css`.
+- API endpoints are registered in `routes/api.php`.
+- API base URL defaults to `/api` in `resources/js/services/api.js` for same-origin Laravel hosting.
+- API role middleware alias `role` is registered in `bootstrap/app.php`.
+- Sanctum bearer-token authentication is used by the frontend API client.
+- This is a Laravel application skeleton with the supplied project code merged; dependencies are installed locally by `composer install` and `npm install`.
+- A subset of UI pages still contain demo content and require additional frontend-to-API wiring.

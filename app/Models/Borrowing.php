@@ -1,0 +1,4 @@
+<?php
+namespace App\Models;
+use Illuminate\Database\Eloquent\Model;
+class Borrowing extends Model { protected $primaryKey='borrowing_id'; protected $fillable=['user_id','book_id','request_date','approved_at','due_date','returned_at','fee_snapshot','status','borrow_period_days']; protected $casts=['request_date'=>'datetime','approved_at'=>'datetime','due_date'=>'date','returned_at'=>'datetime','fee_snapshot'=>'decimal:2','borrow_period_days'=>'integer']; public function getRouteKeyName(){return 'borrowing_id';} public function user(){return $this->belongsTo(User::class);} public function book(){return $this->belongsTo(Book::class,'book_id','book_id')->with(['authors','category']);} public function payment(){return $this->hasOne(Payment::class,'borrowing_id','borrowing_id');} public function returnRequest(){return $this->hasOne(ReturnRequest::class,'borrowing_id','borrowing_id');} }
